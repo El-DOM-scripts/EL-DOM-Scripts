@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El_DOM Scripts</title>
+    <style>
+        body { margin: 0; font-family: Arial, sans-serif; background: #101114; color: #fff; }
+        header { padding: 25px; text-align: center; background: #181a20; }
+        h1 { margin: 0; color: #22c55e; }
+        .sub { color: #aaa; }
+        .card { max-width: 420px; margin: 30px auto; background: #1d2027; padding: 20px; border-radius: 16px; box-shadow: 0 0 15px rgba(0,0,0,0.4); text-align: center; }
+        h2 { margin-top: 0; }
+        button { width: 100%; margin-top: 15px; padding: 14px; border: none; border-radius: 12px; background: #22c55e; color: #fff; font-size: 17px; cursor: pointer; font-weight: bold; }
+        button:hover { background: #16a34a; }
+        .btn-secundario { background: #374151; margin-top: 8px; }
+        .btn-secundario:hover { background: #4b5563; }
+        .btn-azul { background: #3b82f6; margin-top: 8px; }
+        .btn-azul:hover { background: #2563eb; }
+        #page2, #pageKey { display: none; }
+        
+        /* Ajuste definitivo para que el script no se corte ni se rompa */
+        pre { background: #0d0f13; padding: 15px; border-radius: 10px; white-space: pre-wrap; overflow: auto; word-break: break-all; text-align: left; font-size: 14px; }
+        
+        .creditos { color: #888; font-size: 14px; margin-top: 15px; display: block; }
+        footer { text-align: center; color: #888; padding: 20px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>El_DOM Scripts</h1>
+    <div class="sub">Scripts gratuitos</div>
+</header>
+
+<!-- PÁGINA 1: INICIO -->
+<div id="page1" class="card">
+    <h2>Auto Farm</h2>
+    <button id="getBtn" onclick="openScript()">Obtener</button>
+    <span class="creditos">Créditos a @alan.eduardo988</span>
+</div>
+
+<!-- PÁGINA 2: APARTADO DEL SCRIPT -->
+<div id="page2" class="card">
+    <h2>Auto Farm</h2>
+    <!-- El script está colocado en una sola línea continua sin espacios internos -->
+    <pre id="code">loadstring(game:HttpGet("https://raw.githubusercontent.com/Nexa3331/-1-Speed-Keyboard-Candy-and-Chocolate-/refs/heads/main/Nexa%20hub.lua"))()</pre>
+    <button onclick="copyScript()">Copiar</button>
+    <button onclick="back()" class="btn-secundario">Volver</button>
+    <button onclick="openKeySection()" class="btn-azul">Key</button>
+</div>
+
+<!-- PÁGINA 3: APARTADO DE LA KEY -->
+<div id="pageKey" class="card">
+    <h2>Clave de Acceso</h2>
+    <pre id="keyValue">Wh2spers.v1</pre>
+    <button onclick="copyKey()">Copy</button>
+    <button onclick="backToScript()" class="btn-secundario">Volver al Script</button>
+</div>
+
+<footer>© 2026 El_DOM - Todos los scripts son gratuitos.</footer>
+
+<script>
+function openScript(){
+    let b = document.getElementById("getBtn");
+    b.disabled = true;
+    b.innerText = "Login...";
+    setTimeout(() => {
+        document.getElementById("page1").style.display = "none";
+        document.getElementById("page2").style.display = "block";
+    }, 1500);
+}
+
+async function copyScript(){
+    try {
+        let scriptTexto = document.getElementById("code").textContent.trim();
+        await navigator.clipboard.writeText(scriptTexto);
+        alert("¡Script copiado!");
+    } catch (err) {
+        alert("Error al copiar el script.");
+    }
+}
+
+function back(){
+    document.getElementById("page2").style.display = "none";
+    document.getElementById("page1").style.display = "block";
+    let b = document.getElementById("getBtn");
+    b.disabled = false;
+    b.innerText = "Obtener";
+}
+
+function openKeySection() {
+    document.getElementById("page2").style.display = "none";
+    document.getElementById("pageKey").style.display = "block";
+}
+
+function backToScript() {
+    document.getElementById("pageKey").style.display = "none";
+    document.getElementById("page2").style.display = "block";
+}
+
+async function copyKey(){
+    try {
+        await navigator.clipboard.writeText(document.getElementById("keyValue").textContent.trim());
+        alert("¡Key copiada!");
+    } catch (err) {
+        alert("Error al copiar la Key.");
+    }
+}
+</script>
+
+</body>
+</html>
