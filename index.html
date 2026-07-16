@@ -6,24 +6,132 @@
     <title>El_DOM Scripts</title>
     <style>
         body { margin: 0; font-family: Arial, sans-serif; background: #101114; color: #fff; }
-        header { padding: 25px; text-align: center; background: #181a20; }
-        h1 { margin: 0; color: #22c55e; }
+        
+        /* HEADER CON BORDE BRILLANTE VERDE NEÓN FRESCO */
+        header { 
+            padding: 25px; 
+            text-align: center; 
+            background: #181a20; 
+            border-bottom: 2px solid #00ff66;
+            box-shadow: 0 0 20px rgba(0, 255, 102, 0.4);
+        }
+        
+        /* COLOR VERDE MÁS FRESCO PARA EL TITULO */
+        h1 { margin: 0; color: #00ff66; text-shadow: 0 0 10px rgba(0, 255, 102, 0.5); }
         .sub { color: #aaa; }
-        .card { max-width: 420px; margin: 30px auto; background: #1d2027; padding: 20px; border-radius: 16px; box-shadow: 0 0 15px rgba(0,0,0,0.4); text-align: center; }
+        
+        /* CARDS CON BORDES BRILLANTES NEÓN + EFECTO DE RESPIRACIÓN SUTIL */
+        .card { 
+            max-width: 420px; 
+            margin: 30px auto; 
+            background: #1d2027; 
+            padding: 20px; 
+            border-radius: 16px; 
+            border: 2px solid #00ff66;
+            box-shadow: 0 0 15px rgba(0, 255, 102, 0.3); 
+            text-align: center; 
+            animation: pulseGlow 3s infinite alternate ease-in-out;
+        }
+        
         h2 { margin-top: 0; }
-        button { width: 100%; margin-top: 15px; padding: 14px; border: none; border-radius: 12px; background: #22c55e; color: #fff; font-size: 17px; cursor: pointer; font-weight: bold; }
-        button:hover { background: #16a34a; }
-        .btn-secundario { background: #374151; margin-top: 8px; }
-        .btn-secundario:hover { background: #4b5563; }
-        .btn-azul { background: #3b82f6; margin-top: 8px; }
-        .btn-azul:hover { background: #2563eb; }
+        
+        /* ESTILO BASE UNIFICADO PARA TODOS LOS BOTONES */
+        button { 
+            width: 100%; 
+            margin-top: 15px; 
+            padding: 14px; 
+            border: none; 
+            border-radius: 12px; 
+            font-size: 17px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            position: relative; 
+            overflow: hidden;    
+            transition: all 0.3s ease;
+        }
+
+        /* CAPA DE LUZ PARA EL EFECTO SHIMMER EN TODOS LOS BOTONES */
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.4) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: skewX(-25deg);
+        }
+
+        /* ANIMACIÓN DE DESTELLO AL PASAR EL CURSOR */
+        button:hover::before {
+            left: 125%;
+            transition: all 0.6s ease-in-out;
+        }
+
+        /* COMPORTAMIENTO GENERAL AL HOVER */
+        button:hover {
+            transform: translateY(-2px);
+        }
+
+        /* EFECTO DE CLIC (PRESIONADO) */
+        button:active {
+            transform: scale(0.98) !important;
+        }
+        
+        /* BOTÓN PRINCIPAL VERDE FRESCO */
+        button:not(.btn-secundario):not(.btn-azul) { 
+            background: #00ff66; 
+            color: #000; 
+            box-shadow: 0 0 10px rgba(0, 255, 102, 0.2);
+        }
+        
+        button:not(.btn-secundario):not(.btn-azul):hover { 
+            background: #00cc52; 
+            box-shadow: 0 0 25px rgba(0, 255, 102, 0.8);
+        }
+        
+        /* BOTÓN SECUNDARIO GRIS CON SU PROPIO DESTELLO BRILLANTE */
+        .btn-secundario { 
+            background: #374151; 
+            color: #fff; 
+            margin-top: 8px; 
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.05);
+        }
+        .btn-secundario:hover { 
+            background: #4b5563; 
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3); 
+        }
+        
+        /* BOTÓN AZUL CON SU PROPIO DESTELLO BRILLANTE */
+        .btn-azul { 
+            background: #3b82f6; 
+            color: #fff; 
+            margin-top: 8px; 
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.2);
+        }
+        .btn-azul:hover { 
+            background: #2563eb; 
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.6); 
+        }
+        
         #page2, #pageKey { display: none; }
         
-        /* Ajuste definitivo para que el script no se corte ni se rompa */
+        /* Bloque de código */
         pre { background: #0d0f13; padding: 15px; border-radius: 10px; white-space: pre-wrap; overflow: auto; word-break: break-all; text-align: left; font-size: 14px; }
         
         .creditos { color: #888; font-size: 14px; margin-top: 15px; display: block; }
         footer { text-align: center; color: #888; padding: 20px; }
+
+        /* ANIMACIÓN DE RESPIRACIÓN PARA LOS BORDES NEÓN */
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 12px rgba(0, 255, 102, 0.2); border-color: rgba(0, 255, 102, 0.6); }
+            100% { box-shadow: 0 0 25px rgba(0, 255, 102, 0.6); border-color: rgba(0, 255, 102, 1); }
+        }
     </style>
 </head>
 <body>
@@ -43,19 +151,18 @@
 <!-- PÁGINA 2: APARTADO DEL SCRIPT -->
 <div id="page2" class="card">
     <h2>Auto Farm</h2>
-    <!-- El script está colocado en una sola línea continua sin espacios internos -->
     <pre id="code">loadstring(game:HttpGet("https://raw.githubusercontent.com/Nexa3331/-1-Speed-Keyboard-Candy-and-Chocolate-/refs/heads/main/Nexa%20hub.lua"))()</pre>
-    <button onclick="copyScript()">Copiar</button>
-    <button onclick="back()" class="btn-secundario">Volver</button>
-    <button onclick="openKeySection()" class="btn-azul">Key</button>
+    <button id="copyScriptBtn" onclick="copyScript()">Copiar</button>
+    <button id="backBtn" onclick="back()" class="btn-secundario">Volver</button>
+    <button id="keyBtn" onclick="openKeySection()" class="btn-azul">Key</button>
 </div>
 
 <!-- PÁGINA 3: APARTADO DE LA KEY -->
 <div id="pageKey" class="card">
     <h2>Clave de Acceso</h2>
     <pre id="keyValue">Wh2spers.v1</pre>
-    <button onclick="copyKey()">Copy</button>
-    <button onclick="backToScript()" class="btn-secundario">Volver al Script</button>
+    <button id="copyKeyBtn" onclick="copyKey()">Copy</button>
+    <button id="backToScriptBtn" onclick="backToScript()" class="btn-secundario">Volver al Script</button>
 </div>
 
 <footer>© 2026 El_DOM - Todos los scripts son gratuitos.</footer>
@@ -72,40 +179,83 @@ function openScript(){
 }
 
 async function copyScript(){
-    try {
-        let scriptTexto = document.getElementById("code").textContent.trim();
-        await navigator.clipboard.writeText(scriptTexto);
-        alert("¡Script copiado!");
-    } catch (err) {
-        alert("Error al copiar el script.");
-    }
+    let b = document.getElementById("copyScriptBtn");
+    b.disabled = true;
+    b.innerText = "Copiando...";
+    
+    setTimeout(async () => {
+        try {
+            let scriptTexto = document.getElementById("code").textContent.trim();
+            await navigator.clipboard.writeText(scriptTexto);
+            alert("¡Script copiado!");
+        } catch (err) {
+            alert("Error al copiar el script.");
+        } finally {
+            b.disabled = false;
+            b.innerText = "Copiar";
+        }
+    }, 1500);
 }
 
 function back(){
-    document.getElementById("page2").style.display = "none";
-    document.getElementById("page1").style.display = "block";
-    let b = document.getElementById("getBtn");
-    b.disabled = false;
-    b.innerText = "Obtener";
+    let b = document.getElementById("backBtn");
+    b.disabled = true;
+    b.innerText = "Cargando...";
+
+    setTimeout(() => {
+        document.getElementById("page2").style.display = "none";
+        document.getElementById("page1").style.display = "block";
+        b.disabled = false;
+        b.innerText = "Volver";
+        
+        let getBtn = document.getElementById("getBtn");
+        getBtn.disabled = false;
+        getBtn.innerText = "Obtener";
+    }, 1500);
 }
 
 function openKeySection() {
-    document.getElementById("page2").style.display = "none";
-    document.getElementById("pageKey").style.display = "block";
+    let b = document.getElementById("keyBtn");
+    b.disabled = true;
+    b.innerText = "Abriendo Key...";
+
+    setTimeout(() => {
+        document.getElementById("page2").style.display = "none";
+        document.getElementById("pageKey").style.display = "block";
+        b.disabled = false;
+        b.innerText = "Key";
+    }, 1500);
 }
 
 function backToScript() {
-    document.getElementById("pageKey").style.display = "none";
-    document.getElementById("page2").style.display = "block";
+    let b = document.getElementById("backToScriptBtn");
+    b.disabled = true;
+    b.innerText = "Regresando...";
+
+    setTimeout(() => {
+        document.getElementById("pageKey").style.display = "none";
+        document.getElementById("page2").style.display = "block";
+        b.disabled = false;
+        b.innerText = "Volver al Script";
+    }, 1500);
 }
 
 async function copyKey(){
-    try {
-        await navigator.clipboard.writeText(document.getElementById("keyValue").textContent.trim());
-        alert("¡Key copiada!");
-    } catch (err) {
-        alert("Error al copiar la Key.");
-    }
+    let b = document.getElementById("copyKeyBtn");
+    b.disabled = true;
+    b.innerText = "Copiando Key...";
+
+    setTimeout(async () => {
+        try {
+            await navigator.clipboard.writeText(document.getElementById("keyValue").textContent.trim());
+            alert("¡Key copiada!");
+        } catch (err) {
+            alert("Error al copiar la Key.");
+        } finally {
+            b.disabled = false;
+            b.innerText = "Copy";
+        }
+    }, 1500);
 }
 </script>
 
