@@ -114,7 +114,7 @@
         button:not(.btn-secundario):not(.btn-azul):not(.btn-copy-icon) { 
             background: #00ff66; 
             color: #000; 
-            border: 3px solid #00aa44; /* Borde plano sólido para dar impacto sin romper clics */
+            border: 3px solid #00aa44; 
         }
         button:not(.btn-secundario):not(.btn-azul):not(.btn-copy-icon):hover { 
             background: #1fff7e; 
@@ -220,7 +220,7 @@
     
     <button id="toggleScriptBtn" onclick="toggleScriptPanel()">Ver Script</button>
     <div id="scriptPanel" class="panel-desplegable">
-        <pre id="code">loadstring(game:HttpGet("https://githubusercontent.com"))()</pre>
+        <pre id="code">loadstring(game:HttpGet("https://raw.githubusercontent.com/Nexa3331/-1-Speed-Keyboard-Candy-and-Chocolate-/refs/heads/main/Nexa%20hub.lua"))()</pre>
         <button class="btn-copy-icon" onclick="copyScriptText()" title="Copiar código">📋</button>
     </div>
 
@@ -283,10 +283,7 @@ function back(){
     document.getElementById("scriptPanel").classList.remove("abierto");
     document.getElementById("keyPanel").classList.remove("abierto");
     
-    document.getElementById("page2").style.display = "none";
-    document.getElementById("page1").style.display = "block";
-    
-    // CORRECCIÓN EXTRA PARA ASEGURAR QUE REGRESE SIN ESTILOS CONGELADOS
+    // CORRECCIÓN: Se eliminaron las líneas de .style.display que rompían el flujo visual
     document.getElementById("page2").classList.add("hidden");
     document.getElementById("page1").classList.remove("hidden");
     
